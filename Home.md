@@ -1,1 +1,10 @@
-Welcome to the eternity2 wiki!
+# Eternity 2
+
+```
+Install
+FileStructure
+ini
+Ghost
+Service
+Database
+```
