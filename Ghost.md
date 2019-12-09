@@ -5,6 +5,8 @@ Az eternity2 entitásai a **Ghost**-ok. Az eternity a **Database First** megköz
 
 ## ini
 
+`./etc/ini/config/database.yml`
+
 ```yaml
 default-database: DefaultDBConnection
 generator:
@@ -138,7 +140,7 @@ Ha az idegen kulcs a másik ghost-ban van definiálva, akkor a kapcsolatot a `ha
 Car::$model->hasMany('drivers', User::class, 'carId');
 ```
 
-Azaz legyen az autó objektumoknak egy `drivers` read-only tulajdonásga, ami `User` osztályú objektumokat fog visszaadni. A kapcsolatot pedig a `User` `carId` tulajdonsága reprezentálja.
+Azaz legyen az autó objektumoknak egy `drivers` read-only tulajdonásga, ami `User` osztályú objektumokat fog visszaadni. A kapcsolatot pedig a `User` `carId` tulajdonsága reprezentálja. Amennyiben a kapcsolat származtatható a létrehozandó tulajdonság nevéből "Id" string hozzáfűzésével, akkor ezt nem kötelező megadni.
 
 ```php
 $user = User::pick(1); // elkérjük az 1-es ID-jű felhasználót
