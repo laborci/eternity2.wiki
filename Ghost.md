@@ -120,6 +120,8 @@ Az egyes ghostok kapcsolódhatnak egymáshoz. Ezt a modell `belongsTo` és `hasM
 
 > Példa: Van `User` és `Car` entitásunk. A felhasználók használják az autókat, minden felhasználó egy autót használhat, de minden autót több felhasználó vezethet.
 
+### belongsTo
+
 Ha az idegen kulcs az adott Ghostnak tulajdonsága, akkor a `belongsTo` metódussal kapcsolhatod össze őket.
 
 ```php
@@ -127,6 +129,8 @@ User::$model->belongsTo('car', Car::class, 'carId');
 ```
 
 Azaz a felhasználóhoz tartozik egy autó, ami a $car read-only tulajdonságon keresztül kérhető el a felhasználó objektumtól. A kapcsolat a felhasználó `carId` tulajdonságán keresztül van megvalósítva.
+
+### hasMany
 
 Ha az idegen kulcs a másik ghost-ban van definiálva, akkor a kapcsolatot a `hasMany` dekorátorral adhatod meg.
 
@@ -147,7 +151,7 @@ foreach($user->car->drivers as $driver){
 
 > A rendszer annotálja a ghost fájlokat, így ezekről a tulajdonságokról az IDE mind tudni fog.
 
-#### hasMany getter
+### hasMany getter
 
 A `hasMany` reláció kapcsolatok nem csak a létrehozott tulajdonságon keresztül érhetőek el, hanem egy ugyan olyan nevű metóduson keresztül is.
 
@@ -163,7 +167,7 @@ Ahol sorba rendezheted vagy akár lapozhatóvá is teheted a kapcsolatok lekérd
 #### `::$model`
 A ghost leíró objektuma
 
--
+---
 
 #### `::pick(int $id): ?self`
 Az adott id-jű objektumot (vagy null-t) adja vissza.
@@ -172,7 +176,7 @@ Az adott id-jű objektumot (vagy null-t) adja vissza.
 $user = User::pick(1);
 ```
 
--
+---
 
 #### `::collect(array $ids): array`
 Az adott id-jű elemeket adja vissza.
@@ -181,7 +185,7 @@ Az adott id-jű elemeket adja vissza.
 $users = User::collect([1,2,3,4,5]);
 ```
 
---
+---
 
 #### `::search(Filter $filter): GhostFinder`
 A megadott filterrel és Ghost converterrel felparaméterezett kereső objektumot ad vissza. (a filterekről részletesen az adatbázis műveleteknél olvashatsz)
@@ -190,49 +194,49 @@ A megadott filterrel és Ghost converterrel felparaméterezett kereső objektumo
 $users = User::search(Filter::where('age>$1', $minAge)->collect();
 ```
 
--
+---
 
 ## Methods
 
 #### `isExists(): bool`
 Az elem létezik e adatbázisban (azaz az id mezőnek van értéke)
 
--
+---
 
 #### `isDeleted(): bool`
 Az elem törlés után a memóriában még megmarad, még akkor is, ha az adatbázisból törlésre került. Hogy törölt elemről van e szó, azt az `isDeleted` metódus mondja meg.
 
--
+---
 
 #### `export():array`
 Az elem adattartalmát adja vissza egy tömb formájában. Főként kliens oldallal történő kommunikáció esetén használatos, ha nem eleve json serializálva kéred az objektumot (ami szintén az export metódust használja a háttérben)
 
--
+---
 
 #### `import(array $data)`
 A kapott adatokat a meződefiníciók alapján (konvertálva azokat menet közben) betölti az objektumodba.
 
--
+---
 
 #### `compose($record): Ghost`
 Adatbázisból kapott adatokból feltölti az adott objektumot. 
 
--
+---
 
 #### `decompose()`
 Átalakítja az objektumot adatbázis mentéshez.
 
--
+---
 
 #### `save(): int`
 Elmenti az objektumot adatbázisba. Ha már létezett, akkor az `update` metódust hívja meg a háttérben, ha még nem, akkor az `insert` metódust.
 
--
+---
 
 #### `delete()`
 Törli az objektum adatbázis reprezentációját.
 
--
+---
 
 ## Events
 
