@@ -95,16 +95,16 @@ Alapvetően a mezők az adatbázismezők alapján jönnek létre. A mezők publi
 A fenti tipusokat használhatod egy mezőnél. A tipusokat a rendszer az adatbázis mezőtipusnak megfelelően hozza létre. Ha json adatszerkezetet szeretnél használni, akkor az adatbázisban a mező megjegyzésébe írd be: `json`.
 
 ```php
-	const TYPE_BOOL = 'bool';
-	const TYPE_STRING = 'string';
-	const TYPE_INT = 'int';
-	const TYPE_ID = 'id';
-	const TYPE_DATE = 'date';
-	const TYPE_DATETIME = 'datetime';
-	const TYPE_ENUM = 'enum';
-	const TYPE_SET = 'set';
-	const TYPE_FLOAT = 'float';
-	const TYPE_JSON = 'json';
+const TYPE_BOOL = 'bool';
+const TYPE_STRING = 'string';
+const TYPE_INT = 'int';
+const TYPE_ID = 'id';
+const TYPE_DATE = 'date';
+const TYPE_DATETIME = 'datetime';
+const TYPE_ENUM = 'enum';
+const TYPE_SET = 'set';
+const TYPE_FLOAT = 'float';
+const TYPE_JSON = 'json';
 ```
 
 Minden mezőhöz - mint ahogy a ghosthoz is - tartozik `compose`, `decompose`, `import` és `export` metódus.
@@ -181,7 +181,7 @@ Az adott id-jű elemeket adja vissza.
 $users = User::collect([1,2,3,4,5]);
 ```
 
--
+--
 
 #### `::search(Filter $filter): GhostFinder`
 A megadott filterrel és Ghost converterrel felparaméterezett kereső objektumot ad vissza. (a filterekről részletesen az adatbázis műveleteknél olvashatsz)
